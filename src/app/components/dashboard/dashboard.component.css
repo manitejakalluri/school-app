@@ -1,0 +1,16 @@
+.parent{
+    width: 100vw;
+    height: 100vh;
+    background-color: violet;
+    display: flex;
+}
+.left{
+    width: 20%;
+    height: 100%;
+    background: linear-gradient(#c0a062,#1a1a1a);
+}
+.right{
+    width: 80%;
+    height: 100%;
+    background: linear-gradient( #763636,#c0a062);
+}
