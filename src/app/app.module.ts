@@ -14,6 +14,11 @@ import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSortModule } from '@angular/material/sort';
 import { CreatestudentComponent } from './components/createstudent/createstudent.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { ViewstudentsComponent } from './components/viewstudents/viewstudents.component';
+import {MatPaginatorModule} from '@angular/material/paginator';
+
 
 @NgModule({
   declarations: [
@@ -21,7 +26,8 @@ import { CreatestudentComponent } from './components/createstudent/createstudent
     LoginComponent,
     DashboardComponent,
     AllstudentsComponent,
-    CreatestudentComponent
+    CreatestudentComponent,
+    ViewstudentsComponent,
   ],
   imports: [
     BrowserModule,
@@ -33,6 +39,9 @@ import { CreatestudentComponent } from './components/createstudent/createstudent
     MatIconModule,
     MatSortModule,
     HttpClientModule,
+    ReactiveFormsModule,
+    FormsModule,
+    MatPaginatorModule
   ],
   providers: [],
   bootstrap: [AppComponent]

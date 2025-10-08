@@ -1,1 +1,66 @@
-<p>createstudent works!</p>
+<!-- <p>createstudent works!</p> -->
+
+<!-- <h1>{{id ? 'edit student':'create student'}}</h1> -->
+<form [formGroup]="studentform">
+        
+    <label>name:</label>
+    <input type="text" formControlName="name" appCaptial><br>
+    <div *ngIf="studentform.get('name')?.touched && studentform.get('name')?.invalid">
+        <p *ngIf="studentform.get('name')?.errors?.['required']">name is required</p>
+        <p *ngIf="studentform.get('name')?.errors?.['minlength']">name is minimum 6 characters</p>
+        <p *ngIf="studentform.get('name')?.errors?.['maxlength']">name is maximum 10 characters</p>
+        <p *ngIf="studentform.get('name')?.errors?.['maxlength']">name is maximum 20 characters</p>
+    </div>
+    <label>email:</label>
+    <input type="email" formControlName="email"><br>
+    <div *ngIf="studentform.get('email')?.touched && studentform.get('email')?.invalid">
+        <p *ngIf="studentform.get('email')?.errors?.['required']">email is required</p>
+        <p *ngIf="studentform.get('email')?.errors?.['required']">email is minimum 6 characters</p>
+        <p *ngIf="studentform.get('email')?.errors?.['required']">email is maximum 10 characters</p>
+        <p *ngIf="studentform.get('email')?.errors?.['required']">email is maximum 20 characters</p>
+        <p *ngIf="studentform.get('email')?.errors?.['applemail']">please use apple mail only</p>
+    </div>
+
+    <label>mobile number:</label>
+    <input type="number" formControlName="mobile"><br>
+
+    <div formGroupName="address">
+        <label>city:</label>
+        <input type="text" formControlName="city"><br>
+        <label>mandal:</label>
+        <input type="text" formControlName="mandal"><br>
+        <label>state</label>
+        <input type="text" formControlName="state"><br>
+        <label>pincode:</label>
+        <input type="number" formControlName="pincode"><br>
+    </div>
+
+    <label>type</label>
+    <input type="radio" name="type" formControlName="type" value="education">
+    <label>education</label>
+    <input type="radio" name="type" formControlName="type" value="company">
+    <label>company</label><br>
+
+    <div *ngIf="studentform.get('type')?.value=='education'">
+        <label>degree</label>
+        <input type="text" formControlName="degree"><br>
+        <label>college</label>
+        <input type="text" formControlName="college"><br>
+        <label>year</label>
+        <input type="number" formControlName="year"><br>
+    </div>
+
+    <div *ngIf="studentform.get('type')?.value=='company'">
+        <label>name</label>
+        <input type="text" formControlName="name"><br>
+        <label>location</label>
+        <input type="text" formControlName="location"><br>
+        <label>package</label>
+        <input type="number" formControlName="package"><br>
+        <label>offerDate</label>
+        <input type="date" formControlName="offerDate"><br>
+    </div>
+
+    <button type="button" (click)="submit()">Submit</button>
+
+</form>   

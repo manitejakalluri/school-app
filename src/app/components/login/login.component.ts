@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
+import { LoginService } from 'src/app/services/login.service';
 
 @Component({
   selector: 'app-login',
@@ -7,4 +10,24 @@ import { Component } from '@angular/core';
 })
 export class LoginComponent {
 
+  public loginfrom:FormGroup=new FormGroup({
+  email:new FormControl(),
+  password:new FormControl()
+})
+
+constructor (private _loginservice:LoginService,private _router:Router){}
+login(){
+  console.log(this.loginfrom.value);
+  this._loginservice.login(this.loginfrom.value).subscribe(
+    (data:any)=>{
+      console.log(data);
+      alert(data.message);
+      sessionStorage.setItem('token',data.token);
+
+      this._router.navigateByUrl("/dashboard");
+    },(err:any)=>{
+      alert("invalid credentials");
+    }
+  )
+}
 }

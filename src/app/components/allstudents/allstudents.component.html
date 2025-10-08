@@ -1,34 +1,42 @@
-<input type="text" >
-
+<input type="text">
+<mat-paginator
+  [pageSizeOptions]="[2, 5, 10, 20, 25, 30]"
+  showFirstLastButtons
+  [length]="studentsCount"
+  [pageSize]="pageSize"
+  [pageIndex]="page - 1"
+  (page)="pagination($event.pageSize, $event.pageIndex + 1)">
+</mat-paginator> 
 
 <table class="table table-warning" matSort (matSortChange)="sortData($event)">
     <thead>
-    <tr >
-        <th mat-sort-header="name">Name</th>
-        <th mat-sort-header="gender">Gender</th>
-        <th mat-sort-header="mobile">Mobile</th>
-        <th mat-sort-header="email">Email</th>
-        <th mat-sort-header="address?.city">City</th>
-        <th colspan="3" class="actions">Actions</th>
-    </tr>
+        <tr>
+            <th mat-sort-header="name">Name</th>
+            <th mat-sort-header="gender">Gender</th>
+            <th mat-sort-header="mobile">Mobile</th>
+            <th mat-sort-header="email">Email</th>
+            <th mat-sort-header="address?.city">City</th>
+            <th colspan="3" class="actions">Actions</th>
+        </tr>
     </thead>
     <tbody>
-    <tr *ngFor="let student of students">
-        <td>{{ student.name }}</td>
-        <td>{{ student.gender }}</td>
-        <td>{{ student.mobile }}</td>
-        <td>{{ student.email }}</td>
-        <td>{{ student.address?.city }}</td>
+        <tr *ngFor="let student of students">
+            <td>{{ student.name }}</td>
+            <td>{{ student.gender }}</td>
+            <td>{{ student.mobile }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.address?.city }}</td>
 
-        <td>
-            <button class="btn btn-primary">View</button>
-        </td>
-         <td>
-            <button class="btn btn-info">Edit</button>
-        </td>
-         <td>
-            <button class="btn btn-danger">Delete</button>
-        </td>
-    </tr>
+            <td>
+            <button class="btn btn-primary" routerLink="/dashboard/viewstudent/{{student.id}}">View</button>
+            </td>
+            <td>
+                <button class="btn btn-warning" routerLink="/dashboard/editstudent/{{student.id}}">Edit</button>
+            </td>
+            <td>
+                <button class="btn btn-danger" (click)="delete(student.id)">Delete</button>
+            </td>
+        </tr>
     </tbody>
 </table>
+
