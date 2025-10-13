@@ -26,6 +26,9 @@ constructor(private _httpClient:HttpClient) { }
   getPaginatedstudents(limit:number,page:number):Observable<any>{
     return this._httpClient.get('https://62b9299dff109cd1dc8ca34f.mockapi.io/students?limit='+limit+'&page='+page);
   }
+  getfilteredstudents(term:any):Observable<any>{
+      return this._httpClient.get('https://6572df5d192318b7db412dfe.mockapi.io/employees?filter='+term)
+  }
   deletestudents(id:any):Observable<any>{
   return this._httpClient.delete('https://62b9299dff109cd1dc8ca34f.mockapi.io/students/'+id);
   }
