@@ -1,11 +1,11 @@
-<input type="text">
+<input type="text" >
 <mat-paginator
   [pageSizeOptions]="[2, 5, 10, 20, 25, 30]"
   showFirstLastButtons
   [length]="studentsCount"
   [pageSize]="pageSize"
   [pageIndex]="page - 1"
-  (page)="pagination($event.pageSize, $event.pageIndex + 1)">
+  (page)="pagination    ($event.pageSize, $event.pageIndex + 1)">
 </mat-paginator> 
 
 <table class="table table-warning" matSort (matSortChange)="sortData($event)">

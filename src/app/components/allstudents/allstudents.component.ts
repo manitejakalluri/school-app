@@ -58,6 +58,18 @@ pagination(pageSize: number, page: number) {
     })
 }
 
+search:string='';
+filter(){
+  this._allstudentsservices.getfilteredstudents(this.search).subscribe(
+    (data:any)=>{
+      console.log(data);
+      this.students=data;
+      
+     },(err:any)=>{
+      alert("internal server error");
+     }
+    )
+}
 delete(id: any) {
   if (confirm("Are you sure to delete?")==true) {
     this._allstudentsservices.deletestudents(id).subscribe(
@@ -74,4 +86,5 @@ delete(id: any) {
     alert("You have cancelled the delete");
   }
 }
+
 }  
